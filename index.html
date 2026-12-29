@@ -6,10 +6,10 @@
 .brand{white-space:nowrap;letter-spacing:-.7px;font-size:21px;margin-right:2%}
 @media(max-width:1080px){nav{flex-wrap:wrap;padding-top:12px;padding-bottom:8px}.links{order:3;width:100%;overflow:auto}.links button{white-space:nowrap}}
 @media(max-width:480px){.brand{font-size:18px;gap:6px;margin:0}.logo{width:28px}nav>button:last-child{font-size:14px;gap:5px;padding:7px 3px}}
-</style>
+.sample,.option{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}.sample{background:#f5f2ff;color:#5033a2;border-radius:12px;padding:12px 16px}.option{border-top:1px solid #dcd5fa;padding:12px 0;overflow-wrap:anywhere}.option button{max-width:100%;flex-wrap:wrap}.option small{color:#514c68}.option .ph,.sample .ph{font-size:20px}.ph{line-height:1.75}summary{font-weight:600;color:#5436a4;padding:10px 0}.source{font-size:14px}.chips{margin-top:8px}footer input{max-width:100%}.card .example{flex-wrap:wrap;overflow-wrap:anywhere}.card h3{margin-top:12px}.option .ph{min-width:0}.panel b{overflow-wrap:anywhere}.outline.ph{font-size:21px}.keys button{line-height:1.7}.wrap .panel .chips button{white-space:normal}</style>
 <header><nav id="nav"></nav></header><main id="app"></main>
 <script>
-const cats=['Wszystkie','Podstawy','Geminaty','Sonoranty','Upodobnienia','Warianty wymowy','Przyimki','Litera i']
+const cats=['Wszystkie','Podstawy','Geminaty','Sonoranty','Upodobnienia','Warianty wymowy','Przyimki','Litera i','Nosowość','Prozodia','Fonologia']
 const lessons=[
 ['Alfabet sławistyczny',1,'Poznaj symbole głosek i zasady zapisu fonetycznego.','abc','efeaff','7143cc','Czytaj głoski, a nie litery. Sz, cz, ż lub rz, ch oraz dz, dż, dź zapisujemy odpowiednio jako š, č, ž, χ, ʒ, ǯ, ʒ́. Litery j i ł oddajemy jako i̯ i u̯. W tych ćwiczeniach pomijamy akcent.',[
 ['szafa','šafa','Dwuznak sz oznacza jedną głoskę [š].','szafa','žafa'],['czapka','čapka','Cz zapisujemy jednym znakiem [č].','capka','šapka'],['dżem','ǯem','Dż to jedna spółgłoska zwarto-szczelinowa.','žem','ʒem'],['żaba','žaba','Dźwięczna głoska [ž] odpowiada tu literze ż.','šaba','zaba'],['Mały kot śpi.','mau̯y kot‿śp’i','Ł jest niesylabiczne. W śpi zaznaczamy miękkość p.','maly kot‿śpi','mau̯y kod‿śp’i']]],
@@ -20,12 +20,12 @@ const lessons=[
 ['Dźwięczne sonoranty',3,'Porównaj wymowę przed pauzą i w połączeniu z samogłoską.','sound','e4f0ff','3267b2','Sonoranty są zwykle dźwięczne. To, co bywa nazywane ich udźwięcznieniem, często oznacza zachowanie dźwięczności. Porównaj [cykl̥] przed pauzą i [cykl] przed samogłoską bez pauzy.',[
 ['cykl otwierający','cykl‿otf’i̯erai̯oncy','W płynnej wymowie l sąsiaduje z o. Przed c samogłoskę ą rozkładamy na [on].','cykl̥‿otf’i̯erai̯oncy','cykl̥‿otv’i̯erai̯oncy'],['cykle','cykle','Po l stoi samogłoska e.','cykl̥e','cygle'],['trawa','trava','R sąsiaduje z samogłoską a.','tr̥ava','trafa'],['Tło jest jasne.','tu̯o i̯est‿i̯asne','Ł przy o zachowuje dźwięczność. Przyjmujemy wymowę warszawską.','tu̯o i̯ezd‿i̯asne','tlo i̯est‿i̯asne']]],
 ['Upodobnienia w wyrazie',4,'Rozpoznaj kierunek zmian dźwięczności w grupach spółgłosek.','layers','fee8f0','b64171','W upodobnieniu wstecznym późniejsza głoska wpływa na wcześniejszą. W postępowym wpływ działa w przeciwnym kierunku, np. k na w w słowie kwas.',[
-['ławka','u̯afka','Przed k dźwięczne v przechodzi w f.','u̯avka','lafka'],['prośba','proźba','Dźwięczne b wpływa wstecz na ś.','prośba','prošba'],['kwas','kfas','Po k występuje f. To upodobnienie postępowe.','kvas','gvas'],['także','tagže','Dźwięczne ž udźwięcznia k.','takže','takše']]],
+['ławka','u̯afka','Przed k dźwięczne v przechodzi w f.','u̯avka','lafka'],['prośba','proźba','Dźwięczne b wpływa wstecz na ś.','prośba','prošba'],['kwas','kfas','Po k występuje f. To upodobnienie postępowe.','kvas','gvas','krakowsko-warszawska'],['także','tagže','Dźwięczne ž udźwięcznia k.','takže','takše']]],
 ['Warianty wymowy',5,'Porównaj wymowę warszawską i krakowsko-poznańską.','split','e8eafb','5353ae','Przed samogłoską lub sonorantem w kolejnym wyrazie końcowa spółgłoska właściwa bywa dźwięczna w wymowie krakowsko-poznańskiej, a bezdźwięczna w warszawskiej. Zakładamy płynną wymowę bez pauzy. Wyjątek stanowią m.in. przyimki bez, nad, od, pod, przed, przez, w i z. Przed samogłoską lub sonorantem zachowują dźwięczność w obu odmianach. Łuczek ‿ oznacza łączną wymowę.',[
 ['kot Oli','kot‿ol’i','Wariant warszawski zachowuje bezdźwięczne t.','kod‿ol’i','kot‿ou̯i','warszawska'],['kot Oli','kod‿ol’i','Przed o słychać d.','kot‿ol’i','kod‿ou̯i','krakowsko-poznańska'],['las rośnie','laz‿rośńe','Przed sonorantem r końcowe s brzmi jak z.','las‿rośńe','laš‿rośńe','krakowsko-poznańska'],['sad mamy','sat‿mamy','Przed m wygłosowe d jest tu bezdźwięczne.','sad‿mamy','zat‿mamy','warszawska']]],
 ['Miękkość spółgłosek',1,'Rozróżnij samogłoskę i od znaku miękkości.','abc','efeaff','7143cc','Przed inną samogłoską i może sygnalizować miękkość poprzedniej spółgłoski. Porównaj siano i sito.',[
-['siano','śano','I przed a oznacza miękkość s.','śiano','sano'],['sito','śito','Tutaj i jest też samogłoską.','śto','sito'],['ciasto','ćasto','Ci przed a zapisujemy jako ć.','ćiasto','často'],['dzień','ʒ́eń','Dzi przed e odpowiada jednej głosce.','ʒeń','ʒ́ień']]],
-['Samogłoski nosowe',1,'Zobacz, jak otoczenie wpływa na wymowę ą i ę.','layers','e1f6ef','107961','Przed zwartymi i zwarto-szczelinowymi zwykle słyszymy samogłoskę ustną i spółgłoskę nosową. Jej miejsce artykulacji zależy od następnej głoski. W wymowie przed szczelinowymi występuje nosowe [ũ̯], np. wąs [voũ̯s]. Przed [ś] i [ź] możliwe jest też [ĩ̯]. W widoku uproszczonym pomijamy tyldę oznaczającą nosowość. Porównaj wąsik [voũ̯śik] lub [voĩ̯śik] oraz gęś [geũ̯ś] lub [geĩ̯ś].',[
+['siano','śano','I przed a oznacza miękkość s.','śiano','sano'],['sito','śito','Tutaj i jest też samogłoską.','śto','sito'],['ciasto','ćasto','Ci przed a zapisujemy jako ć.','ćiasto','často'],['dzień','ʒ́ėń','Dzi oznacza [ʒ́]. Między [ʒ́] a [ń] zapisujemy [ė].','ʒeń','ʒ́ień']]],
+['Samogłoski nosowe',1,'Zobacz, jak otoczenie wpływa na wymowę ą i ę.','layers','e1f6ef','107961','Przed zwartymi i zwarto-szczelinowymi zwykle słyszymy samogłoskę ustną i spółgłoskę nosową. Jej miejsce artykulacji zależy od następnej głoski. W wymowie przed szczelinowymi występuje nosowe [ų̯], np. wąs [voų̯s]. Przed [ś] i [ź] możliwe jest też [į̯]. Po głosce palatalnej przed [ś] i [ź] pojawia się wyłącznie jota nosowa, jak w „usiąść”. Porównaj wąsik [voų̯śik] lub [voį̯śik] oraz gęś [geų̯ś] lub [geį̯ś].',[
 ['ząb','zomp','Przed b pojawia się m, a końcowe b traci dźwięczność.','zomb','zonp'],['ręka','reŋka','Przed k występuje tylnojęzykowe ŋ.','renka','remka'],['kąt','kont','Przed t słychać n.','komt','koŋt'],['dąb','domp','W wygłosie b brzmi jak p.','domb','donp']]],
 ['Wygłos wyrazu',4,'Przećwicz wymowę spółgłosek właściwych przed pauzą.','split','fff0e2','b95a1a','Na końcu wypowiedzi dźwięczne spółgłoski właściwe standardowo tracą dźwięczność. Sonoranty rozpatruj osobno.',[
 ['chleb','χlep','Wygłosowe b przechodzi w p.','χleb','hlep'],['sad','sat','Końcowe d brzmi jak t.','sad','zat'],['nóż','nuš','Ó oznacza u, a bezdźwięcznym odpowiednikiem ž jest š.','nuž','nuś'],['To jest las.','to i̯est‿las','S jest już bezdźwięczne.','to i̯est‿laz','to i̯ezd‿las']]]]
@@ -74,11 +74,105 @@ lessons.push(['Funkcje litery i',7,'Porównaj [i], [i̯] i samo oznaczenie mięk
 ['kopii','kop’i̯i','W starannej wymowie końcowe ii zapisujemy tu jako [i̯i].','kop’i','kop’·i','staranna'],
 ['partii','part’i̯i','W szybszej wymowie można usłyszeć [part’i].','part’i','part’·i','staranna']
 ]])
+const sources=[7,8,35,35,62,50,59,59,63,51,59,60]
+function unit(page,title,category,summary,body,items){
+ const i=lessons.length
+ sources.push(page)
+ lessons.push([title,category,summary,['split','abc','layers','book'][i%4],i%2?'e4f0ff':'efeaff',i%2?'3267b2':'7143cc',body,items])
+}
+const kw='krakowsko-warszawska',pk='poznańsko-kresowa',wa='warszawska',kp='krakowsko-poznańska'
+unit(62,'„W” po spółgłosce bezdźwięcznej',5,'Porównaj krakowsko-warszawskie [kfas] i poznańsko-kresowe [kvas].','W obrębie wyrazu po bezdźwięcznej spółgłosce właściwej najczęściej słyszymy [f] lub [f’]. W rzadszym typie poznańskim, spotykanym też na Kresach, pozostaje [v] lub [v’]. Poprzednia spółgłoska zachowuje bezdźwięczność. Ta reguła dotyczy jednego wyrazu. Na granicy słów w „brak wody” mamy [brag‿vody] w obu typach. Porównaj też s. 55.',[
+['kwas','kvas','Zachowaj bezdźwięczne [k] i dźwięczne [v].','kfas','gvas',pk],
+['kwiat','kf’i̯at','Po [k] występuje zmiękczone [f’].','kv’i̯at','gf’i̯at',kw],
+['kwiat','kv’i̯at','Miękkość [v’] pozostaje przed [i̯].','kf’i̯at','gv’i̯at',pk],
+['twój','tvui̯','[t] pozostaje bezdźwięczne przed [v].','tfui̯','dvui̯',pk],
+['swój','sfui̯','Po [s] słychać [f].','svui̯','zvui̯',kw],
+['stwórca','stvurca','Zachowujemy [st] i [v].','stfurca','zdvurca',pk],
+['otwór','otfur','W grupie tw zapisujemy [tf].','otvur','odvur',kw],
+['państwowej','paį̯stvovei̯','Ń przed s daje jotę nosową. W tej odmianie po [t] słychać [v].','państvovei̯','paį̯stfovei̯',pk],
+['państwowej','paį̯stfovei̯','Przed s pojawia się [į̯], a po [t] występuje [f].','państfovei̯','paį̯stvovei̯',kw],
+['brak wody','brag‿vody','Nagłosowe [v] udźwięcznia końcowe [k] poprzedniego słowa.','brak‿fody','brak‿vody']])
+unit(36,'N przed k i g',8,'Porównaj „bank”, „rękę” i „sukienki”.','Przed k i g spotkasz [ŋ], a przed ich miękkimi odpowiednikami [ŋ́]. Jeśli w pokrewnej formie przed k wraca e, wymowa warszawska może mieć [n]. Porównaj „okienko – okienek”. Wariant krakowsko-poznański ma tu [ŋ]. Zobacz zestawienie na s. 37. W transkrybatorze rozpoznajemy wybrane rodziny wyrazów z ruchomym e.',[
+['bank','baŋk','Nie ma tu wymiany z e ruchomym.','bank','bańk'],
+['okienko','oḱenko','Porównaj „okienek”.','oḱeŋko','okienko',wa],
+['okienko','oḱeŋko','Przed [k] język cofa się do pozycji welarnej.','oḱenko','oḱeńko',kp],
+['sukienki','suḱenḱi','Porównaj formę „sukienek”.','suḱeŋ́ḱi','suḱeńḱi',wa],
+['sukienki','suḱeŋ́ḱi','Przed [ḱ] pojawia się [ŋ́].','suḱenḱi','suḱeŋki',kp],
+['ratunku','ratunku','Porównaj „ratunek”.','ratuŋku','ratuńku',wa],
+['węgiel','veŋ́ǵel','Ę przed miękkim g daje [eŋ́].','venǵel','veŋgel']])
+unit(59,'Nosowość i miejsce artykulacji',8,'Od „zęby” i „ręczyć” po „usiąść” i „wziął”.','Przyjrzyj się następnej głosce. Wargowe p i b wymagają m, przed cz pojawia się dziąsłowe [ṇ], a przed ć i dź słyszymy [ń]. Przed l oraz ł zanika nosowość. Końcowe ą zachowuje element nosowy, końcowe ę ma również wariant ustny. Łuczek pod i lub u oznacza brak własnej sylaby, a ogonek wskazuje nosowość.',[
+['zęby','zemby','Przed b wargi zamykają się już przy [m].','zenby','zeų̯by'],
+['ręczyć','reṇčyć','Kropka pod n oznacza artykulację dziąsłową przed [č].','renčyć','reńčyć'],
+['sędzia','seńʒ́a','Przed miękkim [ʒ́] pojawia się [ń].','senʒ́a','seį̯ʒ́a'],
+['wziął','vźou̯','Przed ł nosowość zanika. Końcowe [u̯] odpowiada ł.','vźoų̯u̯','vźon u̯'],
+['wzięli','vźel’i','Przed l wymawiamy [e].','vźenl’i','vźeų̯l’i'],
+['idą','idoų̯','Końcowe ą zachowuje nosowość.','ido','idom'],
+['usiąść','uśȯį̯ść','Po [ś] przed kolejnym [ś] występuje wyłącznie wariant z jotą nosową.','uśoų̯ść','uśońść'],
+['wąsik','voų̯śik','Po [v] przed [ś] możliwy jest też wariant [voį̯śik].','vońśik','vąsik','z nosowym [ų̯]']])
+unit(64,'Ń i jota nosowa',8,'Kiedy w zapisie pojawia się [į̯]?','Po samogłosce przed s lub sz litera ń oznacza jotę nosową. Na końcu słowa po samogłosce najczęściej zachowujemy [ń], ale dopuszczalny jest wariant z [į̯]. Przed c i cz można też usłyszeć rozsunięcie artykulacji na dwa elementy (s. 49).',[
+['koński','koį̯sḱi','Przed [s] pojawia się [į̯].','końsḱi','koŋsḱi'],
+['tańszy','taį̯šy','Reguła obejmuje również sz.','tańšy','tanšy'],
+['pańszczyzna','paį̯ščyzna','Sz rozpoczyna grupę [šč].','pańščyzna','paų̯ščyzna'],
+['koń','koń','Zachowane [ń] to częstsza realizacja wygłosowa.','kon','koŋ','z zachowanym ń'],
+['baśń','baśń̥','Po [ś] na końcu słowa zachowane ń jest bezdźwięczne.','baį̯ś','baśį̯']])
+unit(31,'Samogłoski między głoskami palatalnymi',1,'Rozpoznaj [ė], [ä], [ȯ] i [ü].','Dunaj zaznacza te warianty, gdy po obu stronach samogłoski występują głoski palatalne. Liczą się głoski, dlatego w „wieść” lewym sąsiadem samogłoski jest [i̯]. Porównaj „siatka” i „siać”.',[
+['sieć','śėć','Głoski [ś] i [ć] otaczają [ė].','śeć','śieć'],
+['siać','śäć','Po obu stronach a są głoski palatalne.','śać','śi̯ać'],
+['ciocia','ćȯća','Tylko pierwsza samogłoska jest między dwiema głoskami palatalnymi.','ćoća','ćȯćä'],
+['judzić','i̯üʒ́ić','[i̯] i [ʒ́] otaczają [ü].','i̯uʒ́ić','i̯üʒić'],
+['siatka','śatka','Po a następuje t, więc zostaje [a].','śätka','śi̯atka'],
+['wieść','v’i̯ėść','Między [i̯] a [ś] występuje [ė].','v’i̯eść','v’ėść']])
+unit(61,'Rozkaźniki i końcówka -my',5,'Sprawdź, co dzieje się przed -my w „kopmy” i „groźmy”.','W rozkaźnikach w odmianie warszawskiej przed -my występuje bezdźwięczna spółgłoska właściwa, a w krakowsko-poznańskiej dźwięczna. Osobnym przypadkiem jest -śmy czasu przeszłego. Częste jest [śmy], na południowym zachodzie pojawia się też [źmy] (s. 62).',[
+['kopmy','kopmy','Przed m zostaje [p].','kobmy','kopm̥y',wa],
+['kopmy','kobmy','Przed m pojawia się [b].','kopmy','kobm̥y',kp],
+['płaćmy','pu̯aćmy','[ć] jest bezdźwięczne.','pu̯aʒ́my','pu̯acmy',wa],
+['płaćmy','pu̯aʒ́my','Dźwięczny odpowiednik [ć] to [ʒ́].','pu̯aćmy','pu̯aʒmy',kp],
+['groźmy','grośmy','Ź przed -my ulega ubezdźwięcznieniu.','groźmy','grošmy',wa],
+['groźmy','groźmy','[ź] zachowuje dźwięczność.','grośmy','grožmy',kp]])
+unit(71,'Geminaty i granice głosek',2,'Nie każda geminata wynika z powtórzenia tej samej litery.','Po upodobnieniu dwie różne litery mogą odpowiadać jednej przedłużonej głosce. Znakiem długości jest kropka przed symbolem. W starannej, wolnej wymowie n przed ń może pozostać odrębne (s. 47). W wyrazach z dwiema samogłoskami można zaznaczyć zwarcie krtaniowe (s. 70).',[
+['bezsenny','be·se·ny','Z przed s ubezdźwięcznia się. Drugą geminatą jest n.','bezse·ny','be·seny'],
+['podtekst','po·tekst','D przed t daje [t], a wydłużenie oznaczamy przed t.','podtekst','pot·ekst'],
+['Annie','a·ńe','Pierwsze n upodabnia się do [ń].','an·ńe','a·ne','z upodobnieniem'],
+['winni','v’i·ńi','Przedłużeniu ulega miękkie [ń].','v’i·ni','v’ini','z upodobnieniem'],
+['pizza','p’i·ca','W tym zapożyczeniu zz oznacza przedłużone [c].','p’i·za','p’iza'],
+['ssak','·sak','Geminata może pojawić się na początku słowa.','sak','s·ak']])
+unit(58,'U sylabiczne i niesylabiczne',1,'Porównaj „laur”, „laurka” i „muzeum”.','W części zapożyczeń au lub eu tworzy jedną sylabę. W innych wyrazach między samogłoskami przebiega granica sylaby. Zapis zależy od wyrazu, więc sprawdzaj zwłaszcza obce nazwy.',[
+['auto','au̯to','U nie stanowi odrębnej sylaby.','auto','aų̯to'],
+['laur','lau̯r','To jedna sylaba.','laur','laų̯r'],
+['laurka','laurka','Tutaj u jest ośrodkiem sylaby.','lau̯rka','laų̯rka'],
+['Europa','eu̯ropa','W pierwszej sylabie u jest niezgłoskotwórcze.','europa','eų̯ropa'],
+['muzeum','muzeum','E i u należą do różnych sylab.','muzeu̯m','muzeų̯m']])
+unit(65,'Sylaba i akcent',9,'Ustal ośrodek sylaby i miejsce akcentu.','Zwykle ośrodkiem polskiej sylaby jest samogłoska. Sylaba otwarta kończy się samogłoską, zamknięta spółgłoską. W polszczyźnie przeważa akcent na przedostatniej sylabie. W pytaniach o wyjątki wybieraj tradycyjną akcentuację opisaną na s. 67–70. W mowie potocznej spotyka się wyrównanie do przedostatniej sylaby.',[
+['Ile sylab ma „kwiat”?','Jedną','[i̯] nie stanowi ośrodka sylaby.','Dwie','Trzy'],
+['Jaką sylabą jest „sam”?','Zamkniętą','Na końcu słychać [m].','Otwartą','Bez ośrodka'],
+['Którą sylabę tradycyjnie akcentujemy w „pisaliśmy”?','Trzecią od końca','Akcent pozostaje na sa, jak w „pisali”.','Drugą od końca','Ostatnią'],
+['Gdzie pada tradycyjny akcent w „napisalibyśmy”?','Na czwartą sylabę od końca','Cząstka -byśmy nie przesuwa akcentu z sa.','Na drugą sylabę od końca','Na ostatnią sylabę'],
+['Co oznacza akcent paroksytoniczny?','Akcent na przedostatniej sylabie','To najczęstszy polski wzorzec.','Akcent na ostatniej sylabie','Akcent na pierwszej sylabie']])
+unit(89,'Głoska, fonem i neutralizacja',10,'Oddziel konkretne brzmienie od funkcji odróżniania znaczeń.','W zapisie fonetycznym używamy nawiasów kwadratowych. W zapisie fonologicznym ukośniki oznaczają fonemy. Opozycja może odróżniać słowa w jednej pozycji i zanikać w innej. Na przykład „sad” i „sat” przed pauzą dają ten sam ciąg głosek.',[
+['Co odróżnia „pas” od „bas”?','Dźwięczność pierwszej głoski','Obie spółgłoski są dwuwargowe i zwarte.','Miejsce artykulacji','Liczba sylab'],
+['Co dzieje się z opozycją /t/ i /d/ przed pauzą?','Ulega neutralizacji','W wygłosie absolutnym w obu wypadkach usłyszymy [t].','Zawsze pozostaje zachowana','Powstaje geminata'],
+['Który zapis przedstawia wymowę „sad” przed pauzą?','[sat]','Kwadratowe nawiasy oznaczają transkrypcję fonetyczną.','/sad/','[sad]']])
+unit(24,'Jak powstają głoski?',1,'Rozpoznaj miejsce, sposób artykulacji i dźwięczność.','Przy opisie głoski sprawdź, gdzie powietrze napotyka przeszkodę, w jaki sposób ją pokonuje i czy drgają fałdy głosowe. Porównaj tabele spółgłosek i samogłosek na s. 24–28.',[
+['Co łączy [p] i [b]?','Dwuwargowe zwarcie','Przy obu głoskach zamykamy wargi.','Artykulacja welarna','Bezdźwięczność'],
+['Która głoska jest nosowa?','[m]','Powietrze przepływa przez jamę nosową.','[b]','[p]'],
+['Która głoska jest szczelinowa?','[š]','Strumień powietrza przechodzi przez szczelinę.','[č]','[t]'],
+['Która głoska jest drżąca?','[r]','W typowej realizacji drga czubek języka.','[l]','[n]']])
+unit(35,'Sonoranty – wybór wariantu',3,'Rozróżnij wymowę regularną, fakultatywną i uproszczoną.','Przed samogłoską w obrębie wyrazu sonorant jest dźwięczny. Ubezdźwięcznienie jest regularne między bezdźwięcznymi spółgłoskami właściwymi i w wygłosie po takiej spółgłosce przed pauzą. Na początku słowa przed bezdźwięczną bywa fakultatywne. W wygłosie zanikanie dźwięku i utrata dźwięczności to różne procesy.',[
+['Który zapis „msza” pokazuje fakultatywne ubezdźwięcznienie?','[m̥ša]','Kółko pod m oznacza brak dźwięczności.','[mša]','[ša]'],
+['Co stało się z ł w uproszczonym [ńus] od „niósł”?','Zanikło','Wariant z zachowanym bezdźwięcznym ł miałby na końcu [u̯̥].','Uległo wyłącznie ubezdźwięcznieniu','Stało się samogłoską'],
+['Który zapis odpowiada „mógł” z zachowaniem obu głosek dźwięcznych?','[mugu̯]','Na s. 35 obok [muku̯̥] pojawia się wariant z [g] i [u̯].','[muku̯̥]','[muk]'],
+['Co otacza r w wymowie [tr̥foga]?','Dwie bezdźwięczne spółgłoski właściwe','W słowie „trwoga” r stoi między [t] a [f].','Dwie samogłoski','Dwa sonoranty']])
+unit(49,'Mowa ciągła i pauzy',4,'Sprawdź, co decyduje o wymowie grupy spółgłosek.','Analizę rozpocznij od prawej strony grupy. Jeśli następny wyraz zaczyna się od spółgłoski właściwej, uwzględnij jej rzeczywiste brzmienie. Pauza przerywa upodobnienie. Zobacz też s. 50–52 i 63.',[
+['Dlaczego w „brak wody” słyszymy [g]?','Następne słowo zaczyna się od [v].','Reguła wewnątrzwyrazowa dla kw tu nie działa.','Każde końcowe k się udźwięcznia.','Występuje tu przyimek.'],
+['Który wyraz zachowa dźwięczne zakończenie przed „oknem” w obu odmianach?','pod','To przyimek właściwy. Przyimki wtórne podlegają zróżnicowaniu regionalnemu.','obok','przystanek'],
+['Co w zapisie strony oznacza pionowa kreska?','Pauzę','Po pauzie zaczynamy kolejną grupę wymówieniową.','Geminatę','Nosowość']])
 </script><script>
 const paths={book:'M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21',pen:'M4 16L17 3Q19 1 22 5L8 20L3 21ZM15 5L19 9',text:'M4 7V4H20V7M12 4V20M8 20H16',note:'M5 3H20V16L15 21H5ZM15 21V16H20M3 8H7M3 15H7M10 8H16M10 12H14',star:'M12 2L15.2 8.5L22 9.5L17 14.5L18.3 22L12 18.5L5.7 22L7 14.5L2 9.5L8.8 8.5Z',chart:'M5 20V13M12 20V4M19 20V9',search:'M17 10A7 7 0 1 0 3 10A7 7 0 1 0 17 10M15 15L21 21',sound:'M2 10V14M6 6V18M10 3V21M14 8V16M18 5V19M22 10V14',double:'M3 12V8Q3 6 5 6H8Q10 6 10 8V13Q10 18 5 19M3 12H10M14 12V8Q14 6 16 6H19Q21 6 21 8V13Q21 18 16 19M14 12H21',layers:'M2 8L12 3L22 8L12 13ZM2 12L12 17L22 12M2 16L12 21L22 16',split:'M3 12H7Q11 12 12 8T18 4H21M7 12Q11 12 12 16T18 20H21',play:'M6 4L20 12L6 20Z'}
 const icon=k=>k==='abc'?'<b style="font: bold 25px Georgia">Aa</b>':'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'
-const $=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),btn=(t,c,k='',i='')=>`<button class="${k}" onclick="${c}">${i?icon(i):''}${t}</button>`
-let state=JSON.parse(localStorage.getItem('fono1')||'null')||{stars:[],done:{},notes:[],tries:0,hits:0},cat=0,q='',screen=0,raw='',region=0,out='',edit=-1
+const $=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),btn=(t,c,k='',i='')=>`<button class="${k}" ${k==='on'?'aria-pressed="true"':''} onclick="${c}">${i?icon(i):''}${t}</button>`
+function readSetting(k){try{return localStorage.getItem(k)}catch{return null}}
+function initial(){try{return JSON.parse(readSetting('fono1'))}catch{return null}}
+let state=initial()||{stars:[],done:{},notes:[],tries:0,hits:0},cat=0,q='',screen=0,raw='',region=+(readSetting('fonoRegion')==='1'),out='',edit=-1
 function save(){try{localStorage.setItem('fono1',JSON.stringify(state))}catch{alert('Brak miejsca na zapis danych w przeglądarce.')}}
 let questionIds=lessons.flatMap((l,i)=>l[7].map((e,j)=>i+'-'+j)),topic=id=>Number(id.split("-")[0]),item=id=>lessons[topic(id)][7][Number(id.split("-")[1])],group=i=>questionIds.filter(x=>topic(x)===i),master=a=>a.filter(x=>state.done[x]).length,wrong=()=>questionIds.filter(x=>state.done[x]===false),meter=a=>`<small class="row"><span class="meter"><div style="width:${100*master(a)/a.length}%"></div></span>${master(a)} / ${a.length}</small>`
 function star(id){let marked=state.stars.includes(id);return `<button aria-label="${marked?'Usuń z trudnych':'Dodaj do trudnych'}" aria-pressed="${marked}" class="star ${marked?'mark':''}" onclick="event.stopPropagation();toggle(this,'${id}')">${icon('star')}</button>`}
@@ -89,22 +183,23 @@ function wave(){let svg='<svg class="wave" viewBox="0 0 650 260" preserveAspectR
 for(let i=0;i<42;i++){let t=i/41;svg+=`<path d="M0 ${142+t*10} C110 ${210-130*t} 135 ${20+210*t} 248 ${138+35*t} S388 ${260-340*t} 480 ${118+18*t} S590 ${30+200*t} 700 ${118-125*t}" stroke="url(#ink)" stroke-width="1.05" opacity=".55" fill="none"/>`}
 return svg+'<g font-family="Georgia,serif" font-style="italic" fill="#6242bc"><text x="155" y="77" font-size="35" transform="rotate(-9 155 77)">[š]</text><text x="305" y="65" font-size="50" transform="rotate(7 305 65)">[č]</text><text x="465" y="231" font-size="38" transform="rotate(-8 465 231)">[ž]</text></g></svg>'}
 let bookURL=''
+function ref(n){return bookURL?'<a class="source" href="'+bookURL+'#page='+(Math.floor(n/2)+2)+'" target="_blank" rel="noopener">B. Dunaj · s. '+n+' ↗</a>':'<small>B. Dunaj · s. '+n+'</small>'}
 function bookLinks(){return bookURL?'<p><a target="_blank" rel="noopener" href="'+bookURL+'">Otwórz podręcznik</a> · <a target="_blank" rel="noopener" href="'+bookURL+'#page=34">Ń przed s i sz · s. 64</a></p>':''}
 function selectBook(el){let file=el.files[0];if(!file)return;if(file.type!=='application/pdf')return alert('Wybierz dokument PDF.');if(bookURL)URL.revokeObjectURL(bookURL);bookURL=URL.createObjectURL(file);$('bookLinks').innerHTML=bookLinks()}
-function home(){view(0,`<section class="hero">${wave()}<div><h1>Fonetyka polska</h1><p>Ucz się i ćwicz zapis w alfabecie sławistycznym.</p><div class="row">${btn('Ćwicz teraz','start(questionIds)','primary','play')}${btn('Transkrypcja','go(2)','outline','text')}</div></div></section><div class="bar section"><h2>Zagadnienia</h2><label class="search row">${icon('search')}<input type="search" aria-label="Szukaj zagadnień" placeholder="Szukaj zagadnień..." value="${esc(q)}" oninput="q=this.value;cards()"></label></div><div class="row chips" id="filters"></div><div class="grid" id="cards"></div><footer><details><summary>Podręcznik Dunaja · otwórz własny PDF</summary><p>Wybierz plik z urządzenia. Pozostanie w tej karcie do jej zamknięcia lub odświeżenia. Strona nie wysyła pliku na serwer.</p><input type="file" accept="application/pdf" onchange="selectBook(this)"><div id="bookLinks">${bookLinks()}</div></details><details><summary>Konwencja zapisu i materiały do nauki</summary><p>Głównym źródłem jest Bogusław Dunaj, <i>Gramatyka współczesnego języka polskiego. Cz. 1. Fonetyka i fonologia</i> (Tarnów, 2015), zwłaszcza część I, §§ 5.3.3 i 7.4.1.1–7.4.1.2. Przy literze i stosujemy ujęcie autora również tam, gdzie inne opracowania dopuszczają różne realizacje. <a href="https://e-isbn.pl/IsbnWeb/onix/summary.html?record_id=1490327">Opis wydania</a> · <a href="https://repozytorium.uwb.edu.pl/jspui/bitstream/11320/5974/1/El%C5%BCbieta%20Awramiuk%2C%20Lingwistyczne%20podstawy%20pocz%C4%85tkowej%20nauki%20czytania%20i%20pisania%20po%20polsku.pdf">Porównanie z opisem E. Awramiuk</a></p><p>Stosujemy uproszczony zapis sławistyczny bez akcentu. Nie oznaczamy wszystkich odcieni samogłosek. Kropka przed spółgłoską oznacza jej przedłużenie, kółko pod znakiem – bezdźwięczność. Na zajęciach możesz spotkać inne konwencje.</p><a href="https://open.icm.edu.pl/bitstreams/8d1baa71-d6ba-4995-b5b7-0773f2db0389/download">Alfabet fonetyczny – UW (PDF)</a> · <a href="https://www.sjikp.us.edu.pl/wp-content/uploads/2020/10/Fonetyka2-upodobnienia-i-uproszczenia.pdf">Upodobnienia – UŚ (PDF)</a></details></footer>`);cards()}
+function home(){view(0,`<section class="hero">${wave()}<div><h1>Fonetyka polska</h1><p>Ucz się i ćwicz zapis w alfabecie sławistycznym.</p><div class="row">${btn('Ćwicz teraz','start(questionIds)','primary','play')}${btn('Transkrypcja','go(2)','outline','text')}</div></div></section><div class="bar section"><h2>Zagadnienia</h2><label class="search row">${icon('search')}<input type="search" aria-label="Szukaj zagadnień" placeholder="Szukaj zagadnień..." value="${esc(q)}" oninput="q=this.value;cards()"></label></div><div class="row chips" id="filters"></div><div class="grid" id="cards"></div><footer><details><summary>Podręcznik Dunaja · otwórz własny PDF</summary><p>Wybierz własny plik z urządzenia. Pozostanie w tej karcie do jej zamknięcia lub odświeżenia. Strona nie wysyła pliku na serwer.</p><input type="file" accept="application/pdf" onchange="selectBook(this)"><div id="bookLinks">${bookLinks()}</div><p>Po wczytaniu skanu wybierz numer strony w lekcji. Odsyłacze uwzględniają dwie strony książki na jednej stronie PDF.</p></details><details><summary>Konwencja zapisu i materiały do nauki</summary><p>Głównym źródłem jest Bogusław Dunaj, <i>Gramatyka współczesnego języka polskiego. Cz. 1. Fonetyka i fonologia</i> (Tarnów, 2015), zwłaszcza część I, rozdziały 5–8. Przy literze i stosujemy ujęcie autora również tam, gdzie inne opracowania dopuszczają różne realizacje. <a href="https://e-isbn.pl/IsbnWeb/onix/summary.html?record_id=1490327">Opis wydania</a> · <a href="https://repozytorium.uwb.edu.pl/jspui/bitstream/11320/5974/1/El%C5%BCbieta%20Awramiuk%2C%20Lingwistyczne%20podstawy%20pocz%C4%85tkowej%20nauki%20czytania%20i%20pisania%20po%20polsku.pdf">Porównanie z opisem E. Awramiuk</a></p><p>Zapis sławistyczny uwzględnia warianty [ė], [ä], [ȯ], [ü] między głoskami palatalnymi. W ćwiczeniach stosujemy ogonek dla nosowości. W edytorze można go zamienić na tyldę. Akcent omawiamy osobno. <a href="https://www.sjikp.us.edu.pl/wp-content/uploads/2021/02/e-G%C5%82oski5.pdf">Uzupełnienie · nosowość w zapożyczeniach (UŚ, odmienny zapis)</a>. Kropka przed spółgłoską oznacza jej przedłużenie, kółko pod znakiem – bezdźwięczność. Na zajęciach możesz spotkać inne konwencje.</p><a href="https://open.icm.edu.pl/bitstreams/8d1baa71-d6ba-4995-b5b7-0773f2db0389/download">Alfabet fonetyczny – UW (PDF)</a> · <a href="https://www.sjikp.us.edu.pl/wp-content/uploads/2020/10/Fonetyka2-upodobnienia-i-uproszczenia.pdf">Upodobnienia – UŚ (PDF)</a></details></footer>`);cards()}
 function cards(){$('filters').innerHTML=cats.map((c,i)=>btn(c,'cat='+i+';cards()',cat===i?'on':'')).join('')
-$('cards').innerHTML=lessons.map(([title,c,d,ic,b,f,r,e],i)=>{let hit=e.find(a=>a[0].toLowerCase().includes(q.trim().toLowerCase())||a[1].includes(q.trim().toLowerCase()));if(cat&&cat!==c||!hit&&![title,d,r,cats[c]].join(' ').toLowerCase().includes(q.trim().toLowerCase()))return ''
-let a=hit||e[0];return `<article tabindex="0" onkeydown="if(event.target===this&&event.key==='Enter')lesson(${i})" onclick="lesson(${i})" class="card" style="--bg:#${b};--fg:#${f}"><div class="bar"><span class="tile">${icon(ic)}</span>${star(i+'-'+e.indexOf(a))}</div><h3>${title}</h3><p>${d}</p><div class="example"><span>${a[0]}</span><span class="ph">[${a[1]}]</span></div>${meter(group(i))}</article>`}).join('')||'<div class="empty">Brak wyników. '+btn('Wyczyść filtry',"cat=0;q='';home()",'soft')+'</div>'}
+$('cards').innerHTML=lessons.map(([title,c,d,ic,b,f,r,e],i)=>{let hit=e.find(a=>a[0].toLowerCase().includes(q.trim().toLowerCase())||a[1].toLowerCase().includes(q.trim().toLowerCase())||[a[2],a[5]].join(' ').toLowerCase().includes(q.trim().toLowerCase()));if(cat&&cat!==c||!hit&&![title,d,r,cats[c]].join(' ').toLowerCase().includes(q.trim().toLowerCase()))return ''
+let a=hit||e[0];return `<article tabindex="0" onkeydown="if(event.target===this&&event.key==='Enter')lesson(${i})" onclick="lesson(${i})" class="card" style="--bg:#${b};--fg:#${f}"><div class="bar"><span class="tile">${icon(ic)}</span>${star(i+'-'+e.indexOf(a))}</div><h3>${title}</h3><p>${d}</p><div class="example"><span>${a[0]}</span><span class="ph">${i>=20?a[1]:'['+a[1]+']'}</span></div>${meter(group(i))}</article>`}).join('')||'<div class="empty">Brak wyników. '+btn('Wyczyść filtry',"cat=0;q='';home()",'soft')+'</div>'}
 function heading(t,action=''){return '<div class="bar heading"><h1>'+t+'</h1>'+action+'</div>'}
-function example(id){let [w,p,d,,,v]=item(id);return `<div class="sentence"><div class="bar"><b>${w}</b><span class="row"><span class="ph">[${p}]</span>${star(id)}</span></div>${v?'<small>Wymowa '+v+'</small>':''}<p>${d}</p></div>`}
-function lesson(i){let l=lessons[i];view(0,'<div class="wrap">'+heading(l[0],btn('Zagadnienia','home()','outline'))+'<div class="panel">'+(i>=10?'<small>B. Dunaj · cz. I, § 7.4.1.2 · s. 59–60</small>':'')+'<p>'+displayForm(l[6])+'</p><div class="row flex">'+btn('Ćwicz temat','start(group('+i+'))','primary','play')+btn('Dodaj notatkę','notes(-1,'+i+')','soft','note')+'</div></div><div class="panel"><h3 style="margin-bottom:20px">Przykłady</h3>'+group(i).map(example).join('')+'</div></div>')}
+function example(id){let [w,p,d,,,v]=item(id);return `<div class="sentence"><div class="bar"><b>${w}</b><span class="row"><span class="ph">${topic(id)>=20?p:'['+p+']'}</span>${star(id)}</span></div>${v?'<small>Wymowa '+v+'</small>':''}<p>${d}</p></div>`}
+function lesson(i){let l=lessons[i];view(0,'<div class="wrap">'+heading(l[0],btn('Zagadnienia','home()','outline'))+'<div class="panel">'+(ref(sources[i]))+'<p>'+l[6]+'</p><div class="row flex">'+btn('Ćwicz temat','start(group('+i+'))','primary','play')+btn('Dodaj notatkę','notes(-1,'+i+')','soft','note')+'</div></div><div class="panel"><h3 style="margin-bottom:20px">Przykłady</h3>'+group(i).map(example).join('')+'</div></div>')}
 function list(progress){view(progress?5:1,'<div class="wrap">'+heading(progress?'Twoje postępy':'Ćwiczenia')+'<div class="panel"><h2>'+master(questionIds)+' z '+questionIds.length+' opanowanych</h2>'+meter(questionIds)+'<p>Poprawne odpowiedzi ze wszystkich prób: '+state.hits+' / '+state.tries+'. O opanowaniu decyduje ostatnia odpowiedź.</p><div class="row flex">'+btn('Wszystkie pytania','start(questionIds)','primary','play')+(wrong().length?btn('Powtórz błędy ('+wrong().length+')','start(wrong())','soft'):'')+(state.stars.length?btn('Trudne','start(state.stars)','outline'):'')+'</div></div>'+lessons.map((l,i)=>'<div class="panel bar"><div style="flex:1"><b>'+l[0]+'</b>'+meter(group(i))+'</div>'+btn('Ćwicz','start(group('+i+'))','soft')+'</div>').join('')+'</div>')}
 let queue,pos,miss,locked
 function shuffle(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
 function start(a){queue=shuffle(a);pos=0;miss=[];question()}
 function question(){locked=false;if(pos===queue.length){view(1,'<div class="wrap">'+heading('Wynik serii')+'<div class="panel"><h2>'+ (pos-miss.length)+' / '+pos+' poprawnych odpowiedzi</h2><div class="row flex">'+(miss.length?btn('Powtórz błędy','start(miss)','primary'):'')+btn('Powtórz serię','start(queue)','soft')+btn('Tematy','go(1)','outline')+'</div></div>'+miss.map(id=>'<div class="panel">'+example(id)+'</div>').join('')+'</div>');return}
-let id=queue[pos],e=item(id);view(1,`<div class="wrap">${heading('Pytanie '+(pos+1)+' z '+queue.length,btn('Zakończ','go(1)','outline'))}<div class="panel"><div class="bar"><b>${lessons[topic(id)][0]}</b>${star(id)}</div><p>Wybierz zapis w konwencji lekcji. ${e[5]?'Wymowa '+e[5]+'.':topic(id)==9?'Wymowa łączna, poprawna w obu odmianach regionalnych.':topic(id)==2?'Zachowaj bezdźwięczny sonorant.':topic(id)==3?'Wymowa płynna, warszawska.':''}</p><h2>${e[0]}</h2>${shuffle([1,3,4]).map(n=>btn('['+e[n]+']','checkAnswer('+n+',this)','answer outline ph')).join('')}<div aria-live="polite" id="result"></div></div></div>`)}
-function checkAnswer(n,b){if(locked)return;locked=true;let id=queue[pos],e=item(id),ok=n===1;state.done[id]=ok;state.tries++;if(ok)state.hits++;else miss.push(id);save();document.querySelectorAll('.answer').forEach(el=>{el.disabled=true;if(el.textContent==='['+e[1]+']')el.classList.add('good')});if(!ok)b.classList.add('bad');$('result').innerHTML='<div class="notice '+(ok?'good':'bad')+'"><b>'+(ok?'Dobrze!':'Poprawny zapis to ['+e[1]+'].')+'</b> '+e[2]+'</div>'+btn(pos+1===queue.length?'Zobacz wynik':'Następne pytanie','pos++;question()','primary')}
+let id=queue[pos],e=item(id);view(1,`<div class="wrap">${heading('Pytanie '+(pos+1)+' z '+queue.length,btn('Zakończ','go(1)','outline'))}<div class="panel"><div class="bar"><b>${lessons[topic(id)][0]}</b>${star(id)}</div><p>${topic(id)>=20?'Wybierz odpowiedź. ':'Wybierz zapis w konwencji lekcji. '}${e[5]?'Wymowa '+e[5]+'.':topic(id)==9?'Wymowa łączna, poprawna w obu odmianach regionalnych.':topic(id)==2?'Zachowaj bezdźwięczny sonorant.':topic(id)==3?'Wymowa płynna, warszawska.':''}</p><h2>${e[0]}</h2>${shuffle([1,3,4]).map(n=>btn(topic(id)>=20?e[n]:'['+e[n]+']','checkAnswer('+n+',this)','answer outline ph')).join('')}<div aria-live="polite" id="result"></div></div></div>`)}
+function checkAnswer(n,b){if(locked)return;locked=true;let id=queue[pos],e=item(id),ok=n===1;state.done[id]=ok;state.tries++;if(ok)state.hits++;else miss.push(id);save();document.querySelectorAll('.answer').forEach(el=>{el.disabled=true;if(el.textContent===(topic(id)>=20?e[1]:'['+e[1]+']'))el.classList.add('good')});if(!ok)b.classList.add('bad');$('result').innerHTML='<div class="notice '+(ok?'good':'bad')+'"><b>'+(ok?'Dobrze!':'Poprawna odpowiedź to '+(topic(id)>=20?e[1]:'['+e[1]+']'))+'</b> '+e[2]+'</div>'+btn(pos+1===queue.length?'Zobacz wynik':'Następne pytanie','pos++;question()','primary')}
 function backup(){
  const link=document.createElement('a')
  link.href=URL.createObjectURL(new Blob([JSON.stringify({format:'fonoteka-1',data:state})],{type:'application/json'}))
@@ -132,74 +227,200 @@ function removeNote(i){if(confirm('Usunąć notatkę?')){state.notes.splice(i,1)
 function hard(){view(4,'<div class="wrap">'+heading('Trudne przykłady',state.stars.length?btn('Ćwicz trudne','start(state.stars)','primary','play'):'')+'<div class="panel">'+(state.stars.map(example).join('')||'<p>Oznacz gwiazdką przykład w lekcji lub ćwiczeniu, aby wrócić do niego tutaj.</p>'+btn('Przeglądaj zagadnienia','home()','soft'))+'</div></div>')}
 const pairs=['pb','td','kg','fv','sz','šž','śź','cʒ','čǯ','ćŹ','χH'],soft={s:'ś',c:'ć',z:'ź',n:'ń','ʒ':'Ź'},vowels='aeiouyąę',son='lmnrńjwŋ',pair=c=>pairs.find(p=>p.includes(c)),voice=c=>pair(c)?.indexOf(c)
 const borrowedNi=/^(?:mani[aąęo]|lini[aeąęo]|rumuni[aoęą]|geniusz.*|uni[aeoęą]|opini[aeoęą]|harmoni[aeoęą]|koloni[aeoęą]|hiszpani[aoęą]|japoni[aoęą]|filharmoni[aeoęą]|kampani[aeoęą])$/
-function phones(word,spelling,prev,mode){let s=word.replace(/^trw/,'trf').replace(/ó/g,'u').replace(/ch|h/g,'χ').replace(/dź/g,'Ź').replace(/dż/g,'ǯ').replace(/dz/g,'ʒ').replace(/cz/g,'č').replace(/sz/g,'š').replace(/rz/g,'R').replace(/ż/g,'ž').replace(/w/g,'v').replace(/ł/g,'w').replace(/x/g,'ks').replace(/qu/g,'kv')
-if(borrowedNi.test(word)&&!(word==='mania'&&(mode.name??(spelling==='Mania')))&&!(word==='linie'&&(mode.rope??(prev==='na'))))s=s.replace(/ni(?=[aeouąę])/,'ńj')
-s=s.replace(/^χie(?=ronim|rarχ|roglif)/,'Χe')
- .replace(/([pbvmftdχlrkgʒn])ii$/,(_,c)=>(c==='n'?'ń':c)+(mode.fast?'i':'ji'))
+const movingE=/^(?:panien|sukien|okien|studzien|ziaren|den|ran|cien|odrobin|dziewczyn|godzin|piosen|kieszon|łazien|bochen|skowron|ratun|kierun|warun|rysun|gatun|budyn|pocałun|stosun|szacun|rachun|dożyn|garn|piosn|pierwiosn|poran|wian|kuzyn|wojen|saren|malin|kuchen|kolan|błon|słon|polan|szklan|kawiaren|błazen|płócien|bałwan|jedyn|dzwon|wiosen|włókien)k(?:a|i|ę|ą|o|u|ach|om|ami|iem|ów|owy|owa|owe|iej|iego|im|ich|imi)?$/
+const imp=/^(?!(?:.*(?:li|ły)śmy|taśmy|ćmy|jesteśmy|ósmy|koszmy)$).+(?:ć|dź|ź|dż|cz|sz|ż|ś|rz|b|p|w|dz|c|dź|jdź|źdź)my$/
+const preps=new Set(['z','w','od','pod','przed','nad','bez','przez','spod','sprzed','znad','zza'])
+const joiners=new Set([...preps,'na','za','o','u','od','do','we','ze','po','ku','dla','przy','przeze','nade','pode','ode','między'])
+function linkedGap(gap){return /^[^\S\r\n]+$/.test(gap)||gap==='‿'||gap==='-'}
+const pal=c=>!!c&&'śźćŹńḱǵΧjJQ'.includes(c)
+const dentalN=/^(?:zanzibar|inżynier|informa|infek|inst[a-z]|insek|inspe|kunszt|sens|szans|czynsz|awans|tramw|konfer|konfl|konst|pensj|intens|benz|symfon|komfor|trans|finans|romans|balans|dżins|synchron|konsul|francus|triumf|tynf)/
+function phones(word,spelling,prev,m,reg){
+ let s=word
+ .replace(/^(od|pod|nad|przed|śród|ponad)z(?=n|w|y|a|o|u|e|ł|r|b|g|m|d|s)/,'$1Z')
+ .replace(/^(od|pod|nad|przed)ż/,'$1Ž')
+ .replace(/^(mar|zamar|zmar|rozmar|przymar|wymar|przemar|odmar|zmier|mier|obmier|rozmar)z(?=ł|n|l)/,'$1Z')
+ .replace(/^tarzan/,'tarZan').replace(/^budż/,'budŽ').replace(/^dżdż/,'ǯǯ').replace(/^dźdż/,'ǯǯ')
+ .replace(/^zin$/,'Zin').replace(/^cis$/,m.pitch?'Cis':'cis')
+ .replace(/^sinus/,'Sinus').replace(/^zanzibar/,'zanZibar').replace(/^circa/,'Circa').replace(/^silos/,'Silos')
+ .replace(/^weekend/,'łikend').replace(/^whisky/,'łiski').replace(/^windsor/,'łindzor').replace(/^spaghetti/,'spagetti').replace(/^pizz/,'picc')
+ .replace(/^(hier|chier)(?=onim|ar|oglif)/,'Χer')
+ .replace(/^(?:trw|wytrw|przetrw|potrw|utrw|zatrw|strw)/,x=>x.slice(0,-1)+'f')
+ .replace(/ó/g,'u').replace(/ch|h/g,'χ').replace(/dź/g,'Ź').replace(/dż/g,'ǯ').replace(/dz/g,'ʒ').replace(/cz/g,'č').replace(/sz/g,'š').replace(/rz/g,'R').replace(/ż|Ž/g,'ž').replace(/w/g,'v').replace(/ł/g,'w').replace(/x/g,'ks').replace(/qu/g,'kv')
+ if((borrowedNi.test(word)||/^(?:arme|bryta|alba|esto|eufo|polo|ceremo|symfo|hiszpa|germa|ocea|słowe|macedo|kolo|u|komu|filharmo)ni[aeąęo]$/.test(word)||spelling==='Dania')&&!(word==='mania'&&(m.name??(spelling==='Mania')))&&!(word==='linie'&&(m.rope??(prev==='na'))))s=s.replace(/ni(?=[aeouąę])/,'ńj')
+ if(/^(?:aut|aur|aud|aug|auk|aul|austr|kau|laur(?!k)|pauz|saun|maus|ha[u]s|naut|taur|hydraul|internaut|kosmonaut|restaur|traum|braun|faun|faust|klau|mauz|dinozaur|zaur|ka[u]cz|pauper)/.test(word))s=s.replace(/au/,'aw')
+ if(/^(?:eu|neuro|neuron|terapeut|farmaceut|pneum|leuk|pseudo|reum|zeus|deuter|euro|freud)/.test(word))s=s.replace(/eu/,'ew')
+ s=s.replace(/([pbvmftdχlrkgʒn])ii$/,(_,c)=>(c==='n'?'ń':c)+(m.fast?'i':'ji'))
  .replace(/([scznʒ])i(?=[aeouyąę])/g,(_,a)=>soft[a]).replace(/([scznʒ])i/g,(_,a)=>soft[a]+'i')
  .replace(/([pbvmftdχlr])i(?=[aeouąę])/g,'$1j')
  .replace(/([kg])i(?=[aouąę])/g,'$1j').replace(/([kg])i(?=e)/g,(_,a)=>a==='k'?'ḱ':'ǵ')
- .replace(/([aeouy])i(?=$|[^aeiouyąę])/g,(_,a)=>a+(mode.stop?'ʔ':'j')+'i')
- .replace(/ę$/,mode.finalE?'ę':'e').replace(/[ąę](?=[bpdtkgḱǵcčćʒǯŹlw])/g,(a,i,str)=>(a==='ą'?'o':'e')+('bp'.includes(str[i+1])?'m':'kgḱǵ'.includes(str[i+1])?'ŋ':'ćŹ'.includes(str[i+1])?'ń':'lw'.includes(str[i+1])?'':'n')).replace(/n(?=[kg])/g,'ŋ')
-return [...s].map((c,i)=>c==='R'?(voice(s[i-1])===0?'š':'ž'):c==='v'&&voice(s[i-1])===0?'f':c)}
-const preps=new Set(['z','w','od','pod','przed','nad','bez','przez'])
-function linkedGap(gap){return /^[^\S\r\n]+$/.test(gap)||gap==='‿'}
-function convert(t,reg,mode={}){let written=t.normalize().match(/\p{L}+|[^\p{L}]+/gu)||[],parts=written.map(w=>w.toLowerCase()),a=parts.map((w,i)=>/^\p{L}/u.test(w)?phones(w,written[i],linkedGap(parts[i-1])?parts[i-2]:'',mode):null)
-return '['+parts.map((w,i)=>{if(!a[i]){
+ .replace(/([aeouy])i(?=$|[^aeiouyąę])/g,(_,a)=>a+(m.stop?'ʔ':'j')+'i')
+ .replace(/S/g,'s').replace(/Z/g,'z').replace(/C/g,'c')
+ .replace(/ę$/,m.finalE?'ę':'e')
+ .replace(/[ąę]/g,(a,i,str)=>{
+  let v=a==='ą'?'o':'e',r=str[i+1],l=str[i-1]
+  if(!r)return v+'U'
+  if('lw'.includes(r))return v
+  if('bp'.includes(r))return v+'m'
+  if('tdcʒ'.includes(r))return v+'n'
+  if('čǯ'.includes(r))return v+'ṇ'
+  if('ćŹ'.includes(r))return v+'ń'
+  if('kgḱǵ'.includes(r))return v+'ŋ'
+  if('śź'.includes(r)&&(pal(l)||m.glide))return v+'J'
+  return v+'U'
+ })
+ .replace(/([aeiouy])ń(?=[sš])/gu,'$1J')
+ .replace(/([aeiouy])ń$/u,m.endN?'$1J':'$1ń')
+ .replace(/nń/g,m.slowN?'nń':'ńń')
+ .replace(/n(?=[čǯ])/g,'ṇ')
+ if(reg||!movingE.test(word))s=s.replace(/n(?=[kgḱǵ])/g,'ŋ')
+ if(reg&&m.softN)s=s.replace(/ń(?=[kgḱǵ])/g,'Q')
+ if(m.loan&&dentalN.test(word))s=s.replace(/([aeiouy])[nm](?=[sšžzfvχ])/,'$1U')
+ if(m.splitN)s=s.replace(/([aeiouy])ń(?=[cbpč])/g,(_,a,i,str)=>a+'j'+(str[i+2]==='c'?'n':str[i+2]==='č'?'ṇ':'m'))
+ if(m.compact)s=s.replace(/tR/g,'čš').replace(/dR/g,'ǯž').replace(/tc|dc/g,'cc').replace(/tč|dč/g,'čč').replace(/ts|ds/g,'cs').replace(/dz/g,'ʒz')
+ if(m.place)s=s.replace(/[sz](?=[śźćŹ])/g,'ś').replace(/[sz](?=[šžčǯ])/g,'š').replace(/ź(?=ž)/g,'ž').replace(/ńć(?=set)/g,'nc')
+ if(m.ke)s=s.replace(/ḱe/g,'kje').replace(/ǵe/g,'gje').replace(/Χe/g,'χje')
+ if(m.lapse)s=s.replace(/^jabwk/,'japk').replace(/^pomyśl$/,'pomyś').replace(/^motocykl$/,'motocyk').replace(/^oryginal/,'orginal').replace(/^istńe/,'isńe')
+ if(m.shortL&&/[pbtdkgsšfχzž]w$/.test(s))s=s.slice(0,-1)
+ if(m.hiatus)s=s.replace(/([aeou])(?=\1)/g,'$1ʔ')
+ if(m.single)s=s.replace(/([bcdgklmnpstrvńčǯžš])\1/g,'$1')
+ if(/^czczy|^dżdż|^dźdż/.test(word)&&!m.longAff)s=s.replace(/^čč/,'č|č').replace(/^ǯǯ/,'ǯ|ǯ')
+ if(!m.keepLong)s=s.replace(/([nltšs])\1$/,'$1')
+ return [...s].map((c,i)=>{
+ let before=s[i-1];if(before==='R'&&voice(s[i-2])===0)before='š'
+ if(c==='R')return voice(before)===0?'š':'ž'
+ if(c==='v'&&voice(before)===0&&(!s[i+1]||voice(s[i+1])==null))return m.vEast&&s[i+1]?'V':'f'
+ return c})
+}
+const isSon=c=>!!c&&'lmnrńjwŋṇQ'.includes(c)
+const softVel=(c,n)=>'ḱǵ'.includes(c)||'kg'.includes(c)&&['i','j'].includes(n)
+function assimilate(b,next,w,reg,m){
+ let v=next?(voice(next)??(reg||preps.has(w)?1:0)):0
+ for(let k=b.length-1;k>=0;k--){
+  let c=b[k],p=pair(c)
+  if(p){
+   if(v!=null)b[k]=p[v]
+   v=voice(b[k])
+  }else if(c==='V')v=0
+  else if(c==='m'&&k===b.length-2&&b[k+1]==='y'&&(imp.test(w)||/liśmy$|łyśmy$/.test(w)&&reg&&m.past))v=+reg
+  else if(isSon(c)&&c!=='j'&&voice(b[k-1])!=null&&
+   (voice(b[k+1])===0||k===b.length-1&&(!next||voice(next)===0)&&!m.retain))v=0
+  else v=null
+ }
+ return b
+}
+function render(b,m,next){
+ const res=b.map((c,k)=>{
+  let l=b[k-1],r=b[k+1]
+  if(c==='|')return ''
+  if(vowels.includes(c)&&pal(l)&&(pal(r)||softVel(r,b[k+2])||r==='χ'&&['i','j'].includes(b[k+2]))&&!m.plain)return ({a:'ä',e:'ė',o:'ȯ',u:'ü'})[c]||c
+  if(c==='U')return 'ų̯'
+  if(c==='J')return 'į̯'
+  if(c==='Ź')return 'ʒ́'
+  if(c==='Χ')return 'χ́'
+  if(c==='H')return 'γ'
+  if(c==='V')c='v'
+  if(c==='j')return 'i̯'
+  if(c==='Q')return 'ŋ́'
+  if(c==='n'&&(r==='č'||r==='ǯ'))c='ṇ'
+  if(c==='ŋ'&&softVel(r,b[k+2]===r?b[k+3]:b[k+2]))c='ŋ́'
+  if(c==='t'&&r==='š')c='ṭ'
+  if(c==='d'&&r==='ž')c='ḍ'
+  if(c==='w')c='u̯'
+  if(isSon(b[k])&&(voice(l)===0&&(voice(r)===0||!r&&(!next||voice(next)===0))||
+     m.optional&&((!l||isSon(l))&&voice(r)===0||voice(l)===0&&isSon(r)))&&b[k]!=='j')return c+'̥'
+  let after=r===b[k]?b[k+2]:r
+  if(['i','j'].includes(after)&&['p','b','v','m','f','k','g','l','t','d','r','χ','ʒ','s','z','c','u̯','š','ž','č','ǯ'].includes(c))
+   return ({k:'ḱ',g:'ǵ',χ:'χ́',š:'š́',ž:'ž́',č:'č́',ǯ:'ǯ́'})[c]||c+'’'
+  return c
+ })
+ return res.map((c,k)=>!c||vowels.includes(b[k])?c:res[k+1]===c?'':res[k-1]===c?'·'+c:c).join('').normalize()
+}
+function convert(t,reg,mode={},custom={}){
+ const written=t.normalize().match(/\p{L}+|[^\p{L}]+/gu)||[],parts=written.map(w=>w.toLowerCase()),modes=parts.map((w,i)=>({...mode,...custom[i]}))
+ let a=parts.map((w,i)=>/^\p{L}/u.test(w)?phones(w,written[i],linkedGap(parts[i-1])?parts[i-2]:'',modes[i],reg):null)
+ const next=i=>linkedGap(parts[i+1])?a[i+2]?.[0]:undefined
+ for(let i=a.length-1;i>=0;i--)if(a[i])assimilate(a[i],next(i),parts[i],reg,modes[i])
+ return '['+parts.map((w,i)=>{
+ if(a[i])return render(a[i],modes[i],next(i))
  const left=a[i-1],right=a[i+1]
- if(!left||!right)return ''
+ if(!left||!right)return /[0-9]/.test(w)?' … ':''
+ if(/[0-9]/.test(w))return ' … '
  if(!linkedGap(w))return ' | '
  const last=left.at(-1),first=right[0]
- if(parts[i-1]==="na"||preps.has(parts[i-1])||pair(last)||son.includes(last)&&voice(left.at(-2))===0&&vowels.includes(first))return '‿'
+ if(w==='‿'||w==='-'||joiners.has(parts[i-1])||pair(last)||isSon(last)&&voice(left.at(-2))===0&&vowels.includes(first))return '‿'
  return ' '
+ }).join('').trim()+']'
 }
-let b=a[i],next=linkedGap(parts[i+1])?a[i+2]?.[0]:undefined
-let v=next?(voice(next)??(reg||preps.has(w)?1:0)):0
-for(let k=b.length-1;k>=0;k--){let c=b[k],p=pair(c);if(p){if(v!=null)b[k]=p[v];v=voice(b[k])}else v=null}
-let result=b.map((c,k)=>{let r=b[k+1],l=b[k-1];if(son.includes(c)&&voice(l)===0&&(voice(r)===0||!r&&(!next||voice(next)===0)))return c+'̥'
-if(c==='Χ')return 'χ́'
-if(c==='ŋ'&&('ḱǵ'.includes(r)||'kg'.includes(r)&&['i','j'].includes(b[k+2])))return 'ŋ́'
-if('pbvmfkglt drχʒ'.includes(c)&&(r==='i'||r==='j'))return c==='k'?'ḱ':c==='g'?'ǵ':c==='χ'?'χ́':c+'’'
-return c})
-if(w==='lekki')result[2]='ḱ';return result.map((c,k)=>vowels.includes(c)?c:result[k+1]===c?'':result[k-1]===c?'·'+c:c).join('').replace(/([aeiouy])ń(?=[sš])/gu,'$1ĩ̯').replace(/w/g,'u̯').replace(/j/g,'i̯').replace(/Ź/g,'ʒ́').replace(/H/g,'γ') .replace(/([śźńćḱǵ]|ʒ́|χ́|i̯)([ąę])(?=[śź])/gu,(_,x,y)=>x+(y==='ą'?'o':'e')+'ĩ̯').replace(/ą/g,'oũ̯').replace(/ę/g,'eũ̯').normalize()
-}).join('').replace(/\s+/g,' ').trim().replace(/ *\|$/,'')+']'}
-let nasalMarks=localStorage.getItem('fonoNasal')==='1'
-function displayForm(t){return nasalMarks?t:t.replaceAll('ũ̯','u̯').replace(/ĩ̯(?=[sš])/gu,'į̯').replaceAll('ĩ̯','i̯')}
-function displayed(t,reg){return displayForm(convert(t,reg))}
-function changeNasal(checked){
- const base=convert(raw,region),alt=variantOf(base)
- const usedAlt=out===displayForm(alt)
- if(out && !usedAlt && out!==displayForm(base) && !confirm('Przeliczenie zapisu zastąpi ręczne zmiany. Kontynuować?')){$('nasalMarks').checked=nasalMarks;return}
- nasalMarks=checked
- try{localStorage.setItem('fonoNasal',checked?'1':'0')}catch{}
- if(out)out=displayForm(usedAlt?alt:base)
- const y=window.scrollY;trans();scrollTo(0,y)
+let nasalMarks=readSetting('fonoNasal')==='1'
+let east=readSetting('fonoEast')==='1',choices={},baseOut=''
+function displayForm(t){return nasalMarks?t.replaceAll('ų̯','ũ̯').replaceAll('į̯','ĩ̯'):t}
+function displayed(t,reg){return displayForm(convert(t,reg,{vEast:east},choices))}
+function permit(){return !out||out===baseOut||confirm('Ponowne obliczenie zastąpi ręczne zmiany. Kontynuować?')}
+function updateOut(){
+ out=baseOut=raw.trim()?displayed(raw,region):''
+ const y=window.scrollY,expanded=document.getElementById('alternatives')?.open;trans();if(expanded&&$('alternatives'))$('alternatives').open=true;scrollTo(0,y)
 }
-function variantOf(s){return s.replace(/([oe])ũ̯(?=ś|ź)/gu,'$1ĩ̯')}
-function variantPanel(){
-const first=convert(raw,region),second=variantOf(first)
-if(second===first)return ''
-return `<div class="notice soft"><b>Dwa warianty wymowy</b><p>Przed [ś] lub [ź] po [o] lub [e] może wystąpić nosowy element. ${nasalMarks?"Zapisujemy go jako [ũ̯] lub [ĩ̯].":"W uproszczeniu pomijamy znak nosowości."} Po głosce palatalnej, np. w „usiąść”, Dunaj podaje w tym otoczeniu tylko wariant z elementem i̯.</p><div class="row flex">${btn(esc(displayForm(first)),'chooseVariant(false)','outline ph')}${btn(esc(displayForm(second)),'chooseVariant(true)','outline ph')}</div><small>Dotknij zapisu, aby wstawić go do edytora. <a href="https://nawa.gov.pl/images/Promocja-JP/PJP-2024/Biernacka_Podrecznik_KulFon_Lektor_internet.pdf#page=60" target="_blank" rel="noopener">Porównaj · KulFon, s. 59</a></small></div>`
+function configure(field,n){
+ if(!permit()){trans();return}
+ if(field==='region'){region=n;for(const m of Object.values(choices)){delete m.past;delete m.softN}}
+ if(field==='east')east=!!n
+ if(field==='nasal')nasalMarks=n
+ try{localStorage.setItem('fonoRegion',region);localStorage.setItem('fonoEast',+east);localStorage.setItem('fonoNasal',+nasalMarks)}catch{}
+ updateOut()
 }
-function chooseVariant(alt){let base=convert(raw,region);out=displayForm(alt?variantOf(base):base);$('out').value=out}
-function readings(){
- const options=[],base=convert(raw,region)
- function add(label,mode){const value=convert(raw,region,mode);if(value!==base)options.push({label,value})}
- if(/mania/iu.test(raw)){add('mania – obsesja',{name:false});add('Mania – imię',{name:true})}
- if(/linie/iu.test(raw)){add('od „linia”',{rope:false});add('od „lina”',{rope:true})}
- if(/ii/iu.test(raw))add('Szybciej · końcowe [i]',{fast:true})
- if(/[aeouyó]i/iu.test(raw))add('Ze zwarciem [ʔi]',{stop:true})
- if(/ę/iu.test(raw))add('Lekko nosowe końcowe ę',{finalE:true})
- return options
+function setMode(i,key,value){
+ if(!permit()){trans();return}
+ if(i<0)choices={}
+ else (choices[i]??={})[key]=value
+ updateOut()
 }
-function pickReading(i){out=displayForm(i<0?convert(raw,region):readings()[i].value);$('out').value=out}
-function readingPanel(){
- const opts=readings(),pal=/[oe]ĩ̯[śź]/u.test(convert(raw,region))
- if(!opts.length&&!pal)return ''
- return '<div class="notice soft"><b>'+ (opts.length?'Wybierz wymowę':'Nosowość po głosce palatalnej')+'</b><p>'+(pal?'Między głoską palatalną a [ś] lub [ź] stosujemy tutaj tylko wariant z niesylabicznym i. ':'')+(/mania/iu.test(raw)?'Mania jako imię ma [ńa], a mania w znaczeniu obsesji ma [ńi̯a]. ':'')+(/linie/iu.test(raw)?'Od „lina” mamy [ńe], od „linia” – [ńi̯e]. ':'')+(opts.length?'Każdy wybór przelicza cały tekst od początku.':'')+'</p><div class="row flex">'+(opts.length?btn('Zapis domyślny','pickReading(-1)','outline'):'')+opts.map((a,i)=>btn(a.label,'pickReading('+i+')','outline')).join('')+'</div><small>B. Dunaj · § 7.4.1.1–2</small></div>'
+function choicePanel(){
+ const words=raw.normalize().match(/\p{L}+|[^\p{L}]+/gu)||[]
+ let rows=[],seen=0
+ for(let i=0;i<words.length&&rows.length<36;i++){
+  const spelling=words[i],w=spelling.toLowerCase()
+  if(!/^\p{L}/u.test(w))continue
+  seen++
+  const prev=linkedGap(words[i-1])?words[i-2]?.toLowerCase():'',m={vEast:east,...choices[i]}
+  const get=opts=>displayForm(render(assimilate(phones(w,spelling,prev,opts,region),undefined,w,region,opts),opts))
+  const base=get(m)
+  function add(key,label,pg,def=false){
+   const active=m[key]??def,other=get({...m,[key]:!active})
+   if(other===base)return
+   rows.push('<div class="option"><b>'+esc(spelling)+' · '+seen+'</b><small>'+label+' · '+pg+'</small>'+btn((active?'Przywróć ':'Wybierz ')+'<span class="ph">['+esc(other)+']</span>',"setMode("+i+",'"+key+"',"+!active+")",'outline')+'</div>')
+  }
+  if(w==='cis')add('pitch','Drzewo lub dźwięk muzyczny',64)
+  if(w==='mania')add('name','Rzeczownik lub imię',60,spelling==='Mania')
+  if(w==='linie')add('rope','Od „linia” lub „lina”',60,prev==='na')
+  if(/([aeou])\1/.test(w))add('hiatus','Zwarcie między samogłoskami',70)
+  if(w.endsWith('ii'))add('fast','Krótsze -ii',60)
+  if(/[aeouyó]i/.test(w))add('stop','Zwarcie krtaniowe',60)
+  if(w.endsWith('ę'))add('finalE','Zachowana nosowość',58)
+  if(/[ąę][śźsz]/.test(w))add('glide','Jota nosowa',59)
+  if(w.endsWith('ń'))add('endN','Jota nosowa w wygłosie',64)
+  if(/ń[cbp]/.test(w))add('splitN','Rozsunięcie artykulacyjne',49)
+  if(/nni/.test(w))add('slowN','Wolno, bez asymilacji',47)
+  if(region&&/ń[kg]/.test(w))add('softN','Wariant regionalny',37)
+  if(/(?:[kg]ie|^hier)/.test(w))add('ke','Dodatkowe [i̯]',34)
+  if(/(?:ły|li)śmy$/.test(w)&&region)add('past','Regionalne -źmy',62)
+  if(/[lmnrńł]/.test(w))add('optional','Fakultatywna bezdźwięczność',35)
+  if(/(?:[bdgzżźw]|rz)[lmnrńł]$/.test(w))add('retain','Dźwięczna grupa przed pauzą',35)
+  if(/^(?:jabłk|motocykl$|pomyśl$|oryginal|istnie)/.test(w))add('lapse','Wymowa potoczna, uproszczona',w.startsWith('oryg')?52:w.startsWith('jab')||w.startsWith('ist')?42:44)
+  if(/ł$/.test(w))add('shortL','Uproszczenie wygłosu',44)
+  if(/^(czczy|dżdż|dźdż)/.test(w))add('longAff','Przedłużenie',72)
+  if(/^(horror|getto)/.test(w))add('single','Krótsza wymowa',71)
+  if(/^(less|gett|watt|miąższ)$/.test(w))add('keepLong','Zachowana długość',72)
+  if(/[td][scz]|[td]rz/.test(w))add('compact','Upodobnienie sposobu artykulacji',48)
+  if(/[zs][śźszcdżć]|źż|ńćset|ęćset/.test(w))add('place','Upodobnienie miejsca artykulacji',47)
+  if(dentalN.test(w))add('loan','Wariant nosowy w zapożyczeniu',w.startsWith('zanzibar')?64:'uzupełnienie UŚ')
+ }
+ return rows.length?'<details id="alternatives" class="notice soft" '+(seen<=4?'open':'')+'><summary><b>Warianty wymowy ('+rows.length+')</b></summary><p>Podgląd podaje wyraz w izolacji. Po wyborze uwzględniamy sąsiednie słowa. Liczba przy słowie oznacza jego pozycję w tekście. Odsyłacze wskazują strony u Dunaja.</p>'+rows.join('')+(rows.length>=36?'<p>Wyświetlono pierwsze 36 opcji. Podziel dłuższy tekst na fragmenty.</p>':'')+btn('Przywróć podstawowe warianty','setMode(-1)','outline')+'</details>':''
 }
-function trans(){view(2,`<div class="wrap">${heading('Transkrypcja')}<div class="panel"><label for="raw"><b>Twój tekst</b></label><textarea id="raw" placeholder="Wpisz słowo lub zdanie…" oninput="raw=this.value;out='';$('output').hidden=true">${esc(raw)}</textarea><div class="row chips">${['Warszawska','Krakowsko-poznańska'].map((s,i)=>btn(s,'region='+i+';out=raw.trim()?displayed(raw,region):String();trans()',region===i?'on':'')).join('')}</div><label class="row" style="cursor:pointer"><input id="nasalMarks" style="width:19px;height:19px;accent-color:var(--p)" type="checkbox" ${nasalMarks?'checked':''} onchange="changeNasal(this.checked)">Oznaczaj nosowość tyldą</label><p class="muted">${nasalMarks?'Tylda nad literą oznacza nosowość.':'Zapis uproszczony pomija tyldę. Nosowość w wymowie pozostaje.'} Łuczek pod literą oznacza niezgłoskotwórczość. Znak ‿ między wyrazami wskazuje wymowę łączną, a | oznacza pauzę.</p><div class="row flex">${btn('Zapisz fonetycznie','run()','primary')}${btn('Wstaw przykład',"raw='Mania, mania. Maria, partia, kiosk.';out=displayed(raw,region);trans()",'soft')}</div></div><div class="panel" id="output" ${out?'':'hidden'}>${out&&/[aeiouyó]ńs/iu.test(raw)?`<div class="notice soft"><b>Ń przed s i sz</b><p>Po samogłosce w tym miejscu występuje jota nosowa. W podręczniku ma ogonek [į̯]. Po włączeniu tyldy zobaczysz [ĩ̯]. Porównaj „koński” i „tańszy”.</p><small>B. Dunaj · s. 64 (strona 34 w skanie)</small></div>`:""}${out?readingPanel()+variantPanel():""}${out&&/(?:^|[^\p{L}])(?:bez|nad|od|pod|przed|przez|w|z)[ \t]+[aeiouyóąęlmnrńjł]/iu.test(raw)?'<div class="notice soft"><b>Przyimek przed samogłoską lub sonorantem</b><p>W obu odmianach regionalnych końcowa głoska przyimka pozostaje dźwięczna. Wymowę łączną zaznaczamy łuczkiem ‿.</p>'+btn('Zobacz przykłady','lesson(9)','outline')+'</div>':''}<label for="out"><b>Zapis do nauki</b> · możesz go edytować</label><textarea id="out" class="ph" spellcheck="false" oninput="out=this.value">${esc(out)}</textarea><div class="row keys flex">${'š č ž ʒ ǯ ʒ́ ś ź ć ń i̯ į̯ u̯ χ ŋ ḱ ǵ ’ ʔ ŋ́ · ‿ r̥ l̥ m̥ n̥'.concat(nasalMarks?' ũ̯ ĩ̯':'').split(' ').map(c=>btn(c,"insertChar('"+c+"')",'soft')).join('')}</div><div class="row flex">${btn('Do notatek','notes(-1,-1,raw+String.fromCharCode(10)+out)','outline','note')}${btn('Kopiuj','copyText(this)','soft')}</div></div><p class="muted">Wynik jest przybliżony. Algorytm zakłada płynną wymowę. Znaki interpunkcyjne i przejście do nowego wiersza traktuje jako pauzę. Wyrazy takie jak „bez” rozpoznaje według pisowni, więc sprawdź, czy w zdaniu rzeczywiście są przyimkami. Pomija akcent. Sprawdź zwłaszcza zmiękczenia, granice przedrostków (np. „odznaka”), nazwy własne i zapożyczenia. Liczby i skróty wpisuj słownie.</p></div>`)}
-function run(){if(!raw.trim())return $('raw').focus();out=displayed(raw,region);trans();$('output').scrollIntoView({block:'nearest'})}
+function trans(){view(2,`<div class="wrap">${heading('Transkrypcja')}<div class="panel"><label for="raw"><b>Twój tekst</b></label><textarea id="raw" maxlength="12000" placeholder="Wpisz słowo lub zdanie…" oninput="raw=this.value;choices={};out='';$('output').hidden=true">${esc(raw)}</textarea><b>Na granicy wyrazów</b><div class="row chips">${['Warszawska','Krakowsko-poznańska'].map((s,i)=>btn(s,"configure('region',"+i+")",region===i?'on':'')).join('')}</div>
+<b>„W” po spółgłosce bezdźwięcznej w wyrazie</b><div class="row chips">${['Krakowsko-warszawska','Poznańsko-kresowa'].map((s,i)=>btn(s,"configure('east',"+i+")",+east===i?'on':'')).join('')}</div>
+<div class="sample"><span>brat ojca <strong class="ph">${convert('brat ojca',region)}</strong></span><span>kwas <strong class="ph">${convert('kwas',region,{vEast:east})}</strong></span></div>
+<details><summary>Dlaczego dwa wybory?</summary><p>Pierwszy wpływa też na niektóre połączenia z n i rozkaźniki na -my. Drugi dotyczy grup takich jak kw, tw, sw w jednym wyrazie. Dunaj określa rzadszy typ jako poznański i odnotowuje go też na Kresach. W „brak wody” oba typy dają [brag‿vody].</p>${ref(55)} · ${ref(62)}</details><label class="row" style="cursor:pointer"><input id="nasalMarks" style="width:19px;height:19px;accent-color:var(--p)" type="checkbox" ${nasalMarks?'checked':''} onchange="configure('nasal',this.checked)">Oznaczaj nosowość tyldą</label><p class="muted">${nasalMarks?'Tylda nad literą oznacza nosowość.':'Ogonek w [ų̯] i [į̯] oznacza nosowość.'} Łuczek pod literą oznacza niezgłoskotwórczość. Znak ‿ między wyrazami wskazuje wymowę łączną, a | oznacza pauzę.</p><div class="row flex">${btn('Zapisz fonetycznie','run()','primary')}${btn('Wstaw przykład',"raw='Brat ojca. Kwas, kwiat, twój. Sukienki i bank.';choices={};updateOut()",'soft')}</div></div><div class="panel" id="output" ${out?'':'hidden'}>${out&&/[0-9]/.test(raw)?'<p>W miejsce liczb wstawiono wielokropek. Zapisz liczby słowami, żeby uwzględnić je w wymowie.</p>':''}<label for="out"><b>Zapis do nauki</b> · możesz go edytować</label><textarea id="out" class="ph" aria-live="polite" spellcheck="false" oninput="out=this.value">${esc(out)}</textarea>${out&&/[aeiouyó]ńs/iu.test(raw)?`<div class="notice soft"><b>Ń przed s i sz</b><p>Po samogłosce w tym miejscu występuje jota nosowa. W podręczniku ma ogonek [į̯]. Po włączeniu tyldy zobaczysz [ĩ̯]. Porównaj „koński” i „tańszy”.</p><small>B. Dunaj · s. 64 (strona 34 w skanie)</small></div>`:""}${out?choicePanel():""}${out&&/(?:^|[^\p{L}])(?:bez|nad|od|pod|przed|przez|w|z)[ \t]+[aeiouyóąęlmnrńjł]/iu.test(raw)?'<div class="notice soft"><b>Przyimek przed samogłoską lub sonorantem</b><p>W obu odmianach regionalnych końcowa głoska przyimka pozostaje dźwięczna. Wymowę łączną zaznaczamy łuczkiem ‿.</p>'+btn('Zobacz przykłady','lesson(9)','outline')+'</div>':''}<div class="row keys flex">${'š č ž ʒ ǯ ʒ́ ś ź ć ń i̯ į̯ u̯ ų̯ χ γ ŋ ḱ ǵ ’ ʔ ŋ́ · ‿ r̥ l̥ m̥ n̥ ń̥ u̯̥ ė ä ȯ ü ṇ ṭ ḍ χ́ |'.concat(nasalMarks?' ũ̯ ĩ̯':'').split(' ').map(c=>btn(c,"insertChar('"+c+"')",'soft')).join('')}</div><div class="row flex">${btn('Do notatek','notes(-1,-1,raw+String.fromCharCode(10)+out)','outline','note')}${btn('Kopiuj','copyText(this)','soft')}</div></div><p class="muted">Wynik jest przybliżony. Rozpoznawanie wyjątków, rozkaźników i form z ruchomym e opiera się na wzorcach wyrazów. Algorytm zakłada płynną wymowę. Znaki interpunkcyjne i przejście do nowego wiersza traktuje jako pauzę. Wyrazy takie jak „bez” rozpoznaje według pisowni, więc sprawdź, czy w zdaniu rzeczywiście są przyimkami. Pomija akcent. Sprawdź zwłaszcza zmiękczenia, granice przedrostków (np. „odznaka”), nazwy własne i zapożyczenia. Liczby i skróty wpisuj słownie.</p></div>`)}
+function run(){if(!raw.trim())return $('raw').focus();if(!permit())return;out=baseOut=displayed(raw,region);trans();$('output').scrollIntoView({block:'nearest'})}
 function insertChar(c){let a=$('out');a.setRangeText(c,a.selectionStart,a.selectionEnd,'end');out=a.value;a.focus()}
 async function copyText(b){try{await navigator.clipboard.writeText(out);b.textContent='Skopiowano'}catch{$('out').select();b.textContent='Skopiuj zaznaczenie'}}
 function go(i){[home,()=>list(false),trans,()=>notes(),hard,()=>list(true)][i]()}
